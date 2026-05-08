@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0a0a12">
+  <title>PebblePet</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="petArea">
+    <canvas id="petCanvas"></canvas>
+    <div id="clock"></div>
+    <div id="gameInfo"></div>
+
+    <div id="menuOverlay">
+      <div class="menu-btn" data-action="feed">Feed</div>
+      <div class="menu-btn" data-action="play">Play</div>
+      <div class="menu-btn" data-action="heal">Medicine</div>
+      <div class="menu-btn" data-action="wash">Wash</div>
+      <div class="menu-btn" data-action="treat">Treat!</div>
+      <div class="menu-btn" id="btnMenuCancel" style="color:var(--txd)">Cancel</div>
+    </div>
+
+    <div id="namingOverlay">
+      <div class="naming-title">NAME YOUR PET</div>
+      <div class="naming-boxes" id="nameBoxes"></div>
+      <div class="naming-hint">Tap letters to cycle · Tap ✓ to confirm</div>
+      <div class="naming-ctrl"><button id="btnNameDone">✓ Done</button></div>
+    </div>
+
+    <div id="deadOverlay">
+      <div class="dead-text">R.I.P.</div>
+      <div class="dead-sub">Tap to start over</div>
+    </div>
+  </div>
+
+  <div id="statusBar">
+    <div class="stat-row">
+      <span class="pet-name" id="petName">...</span>
+      <span class="pet-species" id="petSpecies"></span>
+      <span class="mood-badge" id="moodBadge"></span>
+    </div>
+    <div class="bar-group">
+      <div class="bar-wrap"><div class="bar-label">HUNGER</div><div class="bar-track"><div class="bar-fill" id="barHunger"></div></div></div>
+      <div class="bar-wrap"><div class="bar-label">HAPPY</div><div class="bar-track"><div class="bar-fill" id="barHappy"></div></div></div>
+      <div class="bar-wrap"><div class="bar-label">HEALTH</div><div class="bar-track"><div class="bar-fill" id="barHealth"></div></div></div>
+    </div>
+  </div>
+
+  <div id="controls">
+    <div class="ctrl-btn" id="btnMenu">MENU</div>
+    <div class="ctrl-btn" id="btnTreat">TREAT</div>
+  </div>
+</div>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+</script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
